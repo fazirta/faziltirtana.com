@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment & Vercel
+.env*
+.vercel/
+
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing & logs
+coverage/
+*.log
+
+# OS & tooling
+.DS_Store
+.hallmark/
