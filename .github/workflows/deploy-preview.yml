@@ -42,6 +42,10 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::Missing VERCEL_TOKEN secret. Create a token at https://vercel.com/account/tokens and add it in repository secrets."
+            exit 1
+          fi
           vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
           vercel build --token="$VERCEL_TOKEN"
           url="$(vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" | grep -oE 'https://[^" ]+\.vercel\.app' | tail -n1)"
