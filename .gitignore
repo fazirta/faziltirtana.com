@@ -8,7 +8,7 @@ build/
 
 # Environment & Vercel
 .env*
-.vercel/
+.vercel
 
 # TypeScript
 next-env.d.ts
