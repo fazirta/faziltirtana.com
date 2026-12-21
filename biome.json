@@ -46,6 +46,10 @@
     {
       "includes": ["app/globals.css"],
       "linter": { "rules": { "complexity": { "noImportantStyles": "off" } } }
+    },
+    {
+      "includes": ["components/Awards.tsx"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
     }
   ],
   "assist": {

@@ -31,7 +31,7 @@ function Print({ award }: { award: AwardItem }) {
       </div>
       <div className="px-1 pt-4">
         <h3 className="text-xl font-semibold tracking-[-0.03em]">{award.title}</h3>
-        <p className="label mt-1.5 text-[10px] text-print-ink/55">{award.event}</p>
+        <p className="label mt-1.5 text-[10px] text-print-ink/60">{award.event}</p>
         <p className="serif-em mt-2 text-lg leading-tight">{award.note}</p>
       </div>
     </motion.div>
@@ -96,7 +96,11 @@ export default function Awards() {
               ))}
             </ul>
           ) : (
-            <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-10 pt-5 md:mx-auto md:grid md:max-w-xl md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0">
+            <ul
+              tabIndex={0}
+              aria-label="Awards"
+              className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-10 pt-5 md:mx-auto md:grid md:max-w-xl md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0"
+            >
               {awards.items.map((award) => (
                 <li key={award.title} className="w-[245px] shrink-0 snap-center md:w-auto">
                   <Print award={award} />
