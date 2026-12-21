@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializedPerson }} />
+        <Analytics />
       </body>
     </html>
   );
