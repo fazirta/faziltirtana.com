@@ -61,11 +61,10 @@ export default function Contact() {
             <button
               type="button"
               onClick={copy}
-              aria-label={`Copy ${profile.email}`}
               className="flex max-w-full cursor-pointer items-center gap-4 rounded-full bg-on-accent py-2.5 pl-6 pr-2.5 text-accent transition-transform hover:-translate-y-0.5"
             >
               <span className="min-w-0 truncate text-base font-medium md:text-xl">{profile.email}</span>
-              <span aria-hidden className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent">
+              <span className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent">
                 {copied ? 'Copied' : 'Copy'}
               </span>
             </button>
