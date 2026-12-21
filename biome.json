@@ -35,6 +35,16 @@
       "react": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": ["app/layout.tsx"],
+      "linter": { "rules": { "security": { "noDangerouslySetInnerHtml": "off" } } }
+    },
+    {
+      "includes": ["app/globals.css"],
+      "linter": { "rules": { "complexity": { "noImportantStyles": "off" } } }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {

@@ -54,14 +54,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script prevents dark-mode FOUC before hydration */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static noscript CSS fallback */}
         <noscript dangerouslySetInnerHTML={{ __html: noScriptCss }} />
       </head>
       <body>
         {children}
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static Schema.org JSON-LD with escaped tags */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializedPerson }} />
       </body>
     </html>
