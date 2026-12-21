@@ -97,8 +97,8 @@ export const profile: Profile = {
 
 export const about: AboutData = {
   paragraph: [
-    'I make ',
-    { mark: 'web apps and the services behind them' },
+    'I like figuring out how things work and then ',
+    { mark: 'making them better for someone' },
     '. I care more about ',
     { mark: 'whether people can use them' },
     ' than how clever the code is.',
