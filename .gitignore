@@ -22,3 +22,8 @@ test-results/
 
 # OS & tooling
 .DS_Store
+
+# Agent files
+AGENTS.md
+CLAUDE.md
+.claude/
