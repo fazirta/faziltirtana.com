@@ -168,10 +168,7 @@ export default function Hero() {
         <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-center px-6 md:px-12">
           <pre className="font-mono text-[clamp(12px,min(2.55vw,3.5svh),32px)] leading-[1.55] tracking-tight">
             {profile.source.map((line) => (
-              <SourceLine
-                key={`${line.k ?? ''}:${line.p ?? ''}:${line.s ?? ''}:${line.c ?? ''}:${line.t ?? ''}`}
-                line={line}
-              />
+              <SourceLine key={Object.values(line).join()} line={line} />
             ))}
           </pre>
         </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import { motion, useMotionTemplate, useScroll, useTransform } from 'motion/react';
-import { type RefObject, useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { contact, profile } from '@/data/content';
 import { Reveal, useMediaQuery } from './ui';
 
