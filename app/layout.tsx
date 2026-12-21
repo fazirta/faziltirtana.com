@@ -48,8 +48,6 @@ const person = {
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`;
-const noScriptCss =
-  '<style>[data-reveal]{opacity:1!important;transform:none!important}[data-marker]{background-size:100% .42em!important}[data-js-only]{display:none!important}</style>';
 const serializedPerson = JSON.stringify(person).replaceAll('<', '\\u003c');
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -57,7 +55,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript dangerouslySetInnerHTML={{ __html: noScriptCss }} />
       </head>
       <body>
         {children}
