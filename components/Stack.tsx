@@ -3,83 +3,15 @@
 import { animate, motion, useInView, useMotionValue } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { stack } from '@/data/content';
+import type { Box, Target } from '@/lib/chip-layout';
+import { CHIP_H, chips, heightFor, scatterLayout, tidyLayout, tidyMetrics } from '@/lib/chip-layout';
 import TechIcon from './TechIcon';
 import { Reveal, SectionTitle, useMediaQuery } from './ui';
-
-interface Chip {
-  name: string;
-  group: number;
-  index: number;
-}
-
-interface Target {
-  x: number;
-  y: number;
-  r: number;
-  revision: number;
-}
-
-interface Box {
-  w: number;
-  h: number;
-}
 
 interface LayoutState {
   mode: 'scatter' | 'tidy';
   seed: number;
   revision: number;
-}
-
-function seededRandom(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const { groups } = stack;
-const CHIP_H = 40;
-const BLOCK_H = 56 + Math.max(...groups.map((g) => g.items.length)) * (CHIP_H + 10);
-
-const columnsFor = (w: number) => (w >= 1000 ? groups.length : w >= 600 ? 3 : 2);
-const tidyHeight = (w: number) => Math.ceil(groups.length / columnsFor(w)) * BLOCK_H - 26;
-const heightFor = (w: number) => Math.max(500, Math.round(tidyHeight(w) + 56));
-
-function tidyMetrics(box: Box) {
-  const columns = columnsFor(box.w);
-  return { columns, colW: box.w / columns, blockH: BLOCK_H, top: Math.max(14, (box.h - tidyHeight(box.w)) / 2) };
-}
-
-function tidyLayout(chips: Chip[], sizes: number[], box: Box, revision: number): Target[] {
-  const { columns, colW, blockH, top } = tidyMetrics(box);
-  return chips.map((chip, i) => ({
-    x: (chip.group % columns) * colW + (colW - sizes[i]) / 2,
-    y: top + Math.floor(chip.group / columns) * blockH + 40 + chip.index * (CHIP_H + 10),
-    r: 0,
-    revision,
-  }));
-}
-
-function scatterLayout(chips: Chip[], sizes: number[], box: Box, seed: number, revision: number): Target[] {
-  const rand = seededRandom(seed);
-  const cols = Math.max(2, Math.min(6, Math.round(box.w / 230)));
-  const rows = Math.ceil(chips.length / cols);
-  const cells = chips.map((_, i) => i).sort(() => rand() - 0.5);
-  const cw = box.w / cols;
-  const ch = (box.h - 24) / rows;
-  return chips.map((_, i) => {
-    const cell = cells[i];
-    return {
-      x: (cell % cols) * cw + rand() * Math.max(0, cw - sizes[i] - 12) + 6,
-      y: Math.floor(cell / cols) * ch + rand() * Math.max(0, ch - CHIP_H) + 12,
-      r: (rand() - 0.5) * 26,
-      revision,
-    };
-  });
 }
 
 function Chip({
@@ -139,11 +71,6 @@ function Playground() {
   const [box, setBox] = useState<Box | null>(null);
   const [sizes, setSizes] = useState<number[] | null>(null);
 
-  const chips = useMemo<Chip[]>(
-    () => groups.flatMap((g, group) => g.items.map((name, index) => ({ name, group, index }))),
-    [],
-  );
-
   useEffect(() => {
     const el = bounds.current;
     if (!el) return;
@@ -163,9 +90,9 @@ function Playground() {
   const targets = useMemo(() => {
     if (!box || !sizes) return null;
     return layout.mode === 'tidy'
-      ? tidyLayout(chips, sizes, box, layout.revision)
-      : scatterLayout(chips, sizes, box, layout.seed, layout.revision);
-  }, [chips, sizes, box, layout]);
+      ? tidyLayout(sizes, box, layout.revision)
+      : scatterLayout(sizes, box, layout.seed, layout.revision);
+  }, [sizes, box, layout]);
 
   const register = useCallback(
     (i: number) => (node: HTMLDivElement | null) => {
@@ -184,7 +111,7 @@ function Playground() {
         className="relative isolate overflow-hidden rounded-[28px] border border-line bg-surface/50"
       >
         <div className="dots absolute inset-0 -z-10 text-ink opacity-[0.06]" />
-        {groups.map((g, i) => (
+        {stack.groups.map((g, i) => (
           <span
             key={g.name}
             className="label pointer-events-none absolute text-center text-mute transition-opacity duration-500"
@@ -244,7 +171,7 @@ function Playground() {
 function GroupedList({ hidden }: { hidden: boolean }) {
   const list = (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {groups.map((g) => (
+      {stack.groups.map((g) => (
         <div key={g.name}>
           <h3 className="label text-mute">{g.name}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
