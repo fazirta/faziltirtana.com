@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   verify:
+    name: Verify
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
@@ -57,3 +58,13 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  deploy:
+    name: Deploy
+    needs: verify
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/deploy-production.yml
+    secrets:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
