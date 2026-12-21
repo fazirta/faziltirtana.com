@@ -16,6 +16,7 @@ interface Target {
   x: number;
   y: number;
   r: number;
+  revision: number;
 }
 
 interface Box {
@@ -53,16 +54,17 @@ function tidyMetrics(box: Box) {
   return { columns, colW: box.w / columns, blockH: BLOCK_H, top: Math.max(14, (box.h - tidyHeight(box.w)) / 2) };
 }
 
-function tidyLayout(chips: Chip[], sizes: number[], box: Box): Target[] {
+function tidyLayout(chips: Chip[], sizes: number[], box: Box, revision: number): Target[] {
   const { columns, colW, blockH, top } = tidyMetrics(box);
   return chips.map((chip, i) => ({
     x: (chip.group % columns) * colW + (colW - sizes[i]) / 2,
     y: top + Math.floor(chip.group / columns) * blockH + 40 + chip.index * (CHIP_H + 10),
     r: 0,
+    revision,
   }));
 }
 
-function scatterLayout(chips: Chip[], sizes: number[], box: Box, seed: number): Target[] {
+function scatterLayout(chips: Chip[], sizes: number[], box: Box, seed: number, revision: number): Target[] {
   const rand = seededRandom(seed);
   const cols = Math.max(2, Math.min(6, Math.round(box.w / 230)));
   const rows = Math.ceil(chips.length / cols);
@@ -75,6 +77,7 @@ function scatterLayout(chips: Chip[], sizes: number[], box: Box, seed: number): 
       x: (cell % cols) * cw + rand() * Math.max(0, cw - sizes[i] - 12) + 6,
       y: Math.floor(cell / cols) * ch + rand() * Math.max(0, ch - CHIP_H) + 12,
       r: (rand() - 0.5) * 26,
+      revision,
     };
   });
 }
@@ -159,11 +162,9 @@ function Playground() {
 
   const targets = useMemo(() => {
     if (!box || !sizes) return null;
-    if (layout.mode === 'tidy') {
-      // Returning fresh target objects per revision lets dragged chips spring back on repeated Tidy Up clicks.
-      return tidyLayout(chips, sizes, box).map((t) => ({ ...t }));
-    }
-    return scatterLayout(chips, sizes, box, layout.seed + layout.revision * 0);
+    return layout.mode === 'tidy'
+      ? tidyLayout(chips, sizes, box, layout.revision)
+      : scatterLayout(chips, sizes, box, layout.seed, layout.revision);
   }, [chips, sizes, box, layout]);
 
   const register = useCallback(
