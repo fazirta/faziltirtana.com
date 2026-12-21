@@ -33,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Install Vercel CLI
-        run: npm install --global --ignore-scripts vercel@69.5.0
+        run: npm install --global --ignore-scripts vercel@69.6.1
 
       - name: Deploy preview to Vercel
         id: deploy
