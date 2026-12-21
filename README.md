@@ -1,30 +1,33 @@
 # faziltirtana.com
 
-Personal portfolio website for Muhammad Fazil Tirtana, built with Next.js 16, React 19, TypeScript 7, Tailwind CSS v4, Motion, and Lenis.
+My personal site: where I've worked, a few things I've built, and how to reach me.
+
+Live at [faziltirtana.vercel.app](https://faziltirtana.vercel.app).
 
 ## Stack
 
-- **Runtime:** Node.js 26 LTS
-- **Framework:** Next.js 16.5 (App Router, Turbopack, React Compiler, Typed Routes)
-- **Language:** TypeScript 7 (`strict`, `verbatimModuleSyntax`)
-- **UI & Motion:** React 19.3, Tailwind CSS 4.3, Motion 15, Lenis
-- **Quality:** Biome 2.6 (linting, formatting, import sorting)
-- **CI/CD:** GitHub Actions + Vercel CLI
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
+- TypeScript
+- Tailwind CSS v4
+- [Motion](https://motion.dev) and [Lenis](https://lenis.darkroom.engineering) for the animations and smooth scrolling
+- [Biome](https://biomejs.dev) for linting and formatting
+- [Vercel Analytics](https://vercel.com/analytics)
 
-## Scripts
+## Running it locally
+
+You need Node.js 26. If you use nvm, `nvm use` picks it up from `.nvmrc`.
 
 ```bash
-npm run dev        # Start development server
-npm run lint       # Run Biome lint & format checks
-npm run typecheck  # Generate route types and run tsc --noEmit
-npm run build      # Create production build
-npm run verify     # Run lint, typecheck, and build
+npm install
+npm run dev
 ```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+`npm run verify` runs the linter, the type check and a production build, the same checks CI runs.
 
 ## Deployment
 
-- `CI` workflow validates formatting, linting, typechecking, and production build on pushes and PRs to `main`.
-- `Deploy Preview` creates a Vercel preview deployment on pull requests and comments the preview URL.
-- `Deploy Production` deploys to Vercel after `CI` succeeds on `main` (or via manual `workflow_dispatch`).
+Every push to `main` goes through CI first. When it passes, GitHub Actions builds the site and deploys it to Vercel with the Vercel CLI. Pull requests get their own preview deployment, and the link is posted on the PR.
 
-Required repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+The workflows need three repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
