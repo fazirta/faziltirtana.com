@@ -16,6 +16,8 @@ next-env.d.ts
 
 # Testing & logs
 coverage/
+playwright-report/
+test-results/
 *.log
 
 # OS & tooling
