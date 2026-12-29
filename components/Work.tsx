@@ -98,7 +98,7 @@ function Card({
             )}
           </div>
         </div>
-        <div className="h-64 min-h-0 sm:h-80 lg:h-auto">
+        <div className="h-64 min-h-0 sm:aspect-[16/10] sm:h-auto lg:aspect-auto">
           <Visual name={project.visual} />
         </div>
       </motion.article>

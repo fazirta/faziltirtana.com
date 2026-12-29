@@ -29,6 +29,24 @@ test('see my work scrolls down to the projects', async ({ page }) => {
     .toBeLessThan(10);
 });
 
+test('project pictures stay clear of the text and inside their card on tablets', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 1100 });
+  await page.goto('/');
+
+  const cards = page.locator('#work article');
+  await expect(cards).not.toHaveCount(0);
+  const spilling = await cards.evaluateAll((articles) =>
+    articles
+      .filter((article) => {
+        const text = article.children[0].getBoundingClientRect();
+        const picture = article.querySelector('img')?.getBoundingClientRect();
+        return !picture || picture.top < text.bottom || picture.bottom > article.getBoundingClientRect().bottom;
+      })
+      .map((article) => article.querySelector('h3')?.textContent),
+  );
+  expect(spilling).toEqual([]);
+});
+
 test('serves the analytics and speed insights scripts once deployed', async ({ request, baseURL }) => {
   test.skip(!baseURL?.startsWith('https:'), 'Vercel only serves these on a deployed site');
 
