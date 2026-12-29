@@ -2,6 +2,7 @@ import { useId } from 'react';
 import type { SimpleIcon } from 'simple-icons';
 import {
   siBluetooth,
+  siCloudflare,
   siDart,
   siDjango,
   siDocker,
@@ -50,6 +51,7 @@ const icons: Record<string, SimpleIcon> = {
   'GitHub Actions': siGithubactions,
   'GitLab CI': siGitlab,
   Vercel: siVercel,
+  'Cloudflare R2': siCloudflare,
   Trivy: siTrivy,
   Vitest: siVitest,
   pytest: siPytest,

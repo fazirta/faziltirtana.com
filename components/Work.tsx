@@ -42,7 +42,7 @@ function Card({
     <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:pt-14">
       <motion.article
         aria-labelledby={`project-${index}`}
-        style={stacked ? { scale, top: (index - (total - 1) / 2) * 22 } : undefined}
+        style={stacked ? { scale, top: (index - (total - 1) / 2) * 18 } : undefined}
         className={`relative mx-auto grid w-full max-w-6xl origin-top gap-8 rounded-[28px] border p-6 shadow-stack md:p-9 lg:h-[min(600px,calc(100svh-150px))] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-12 lg:p-11 ${t.card}`}
       >
         <div className="flex min-h-0 flex-col">

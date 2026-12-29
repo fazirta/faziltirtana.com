@@ -4,10 +4,12 @@ import type { ProjectVisual } from '@/data/content';
 
 const SIZES = '(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 90vw';
 
-function Screenshot({ src, alt }: { src: string; alt: string }) {
+function Screenshot({ src, alt, border = 'border-line' }: { src: string; alt: string; border?: string }) {
   return (
     <div className="flex h-full items-center">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-print shadow-float">
+      <div
+        className={`relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-print shadow-float ${border}`}
+      >
         <Image src={src} alt={alt} fill sizes={SIZES} className="object-cover object-top" />
       </div>
     </div>
@@ -53,6 +55,13 @@ const visuals: Record<ProjectVisual, () => ReactNode> = {
     <Screenshot
       src="/images/compfest-17.webp"
       alt="COMPFEST 17 home page counting down to the Main Event, with the event's mascots"
+    />
+  ),
+  ciiis: () => (
+    <Screenshot
+      src="/images/ciiis.webp"
+      alt="Ciiis home page, 'Satu, dua, tiga, ciiis!', with three cartoon friends posing next to their photo strip"
+      border="border-night-line"
     />
   ),
 };

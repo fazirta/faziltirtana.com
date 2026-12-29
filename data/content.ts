@@ -39,7 +39,7 @@ export interface ExperienceItem {
   tags: string[];
 }
 
-export type ProjectVisual = 'runsight' | 'ristek' | 'secyourity' | 'compfest';
+export type ProjectVisual = 'runsight' | 'ristek' | 'secyourity' | 'compfest' | 'ciiis';
 export type ProjectTheme = 'light' | 'dark' | 'accent';
 
 export interface ProjectItem {
@@ -234,6 +234,23 @@ export const projects: ProjectItem[] = [
     links: [{ label: 'compfest.id', url: 'https://compfest.id' }],
     visual: 'compfest',
     theme: 'light',
+  },
+  {
+    name: 'Ciiis',
+    year: '2026',
+    summary: 'A free photobooth that runs in your browser.',
+    rows: [
+      [
+        'What',
+        'Pick a theme, follow the poses and save your photo strip. Two people in different places can make one together, and guests at an event can add theirs to a shared album.',
+      ],
+      ['My part', 'All of it. I built this one on my own.'],
+      ['Privacy', 'Photos stay on your phone unless you share them.'],
+    ],
+    tags: ['Next.js', 'TypeScript', 'Cloudflare R2'],
+    links: [{ label: 'ciiis.vercel.app', url: 'https://ciiis.vercel.app' }],
+    visual: 'ciiis',
+    theme: 'dark',
   },
 ];
 
