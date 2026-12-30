@@ -248,7 +248,7 @@ export const projects: ProjectItem[] = [
       ['Privacy', 'Photos stay on your phone unless you share them.'],
     ],
     tags: ['Next.js', 'TypeScript', 'Cloudflare R2'],
-    links: [{ label: 'ciiis.vercel.app', url: 'https://ciiis.vercel.app' }],
+    links: [{ label: 'ciiis.id', url: 'https://ciiis.id' }],
     visual: 'ciiis',
     theme: 'dark',
   },
